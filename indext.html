@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lingkaran78 — Landing Page</title>
+  <style>
+    :root {
+      --bg-dark: #090607;
+      --card-bg: rgba(18, 9, 12, 0.88);
+      --red-primary: #c9142b;
+      --red-bright: #ff2a45;
+      --gold: #e6be6a;
+      --gold-soft: rgba(230, 190, 106, 0.35);
+      --text-main: #f7f4f4;
+      --text-muted: #c7b8bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+    }
+
+    /* Full-screen background + dark overlay */
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-image, url("bg.jpg"));
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -2;
+      transform: scale(1.03);
+    }
+
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(201, 20, 43, 0.22), transparent 55%),
+        linear-gradient(180deg, rgba(9, 6, 7, 0.78) 0%, rgba(9, 6, 7, 0.92) 100%);
+      z-index: -1;
+    }
+
+    .wrapper {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 20px;
+      gap: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow:
+        0 0 38px rgba(201, 20, 43, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    /* 1. Banner utama */
+    .banner-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(230, 190, 106, 0.55);
+      box-shadow: 0 0 28px rgba(255, 42, 69, 0.42);
+      background: #16090c;
+    }
+
+    .banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-fallback {
+      display: none;
+      height: 100%;
+      padding: 24px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .banner-box.is-broken img {
+      display: none;
+    }
+
+    .banner-box.is-broken .banner-fallback {
+      display: flex;
+    }
+
+    /* 2 & 3. Tombol Login & Daftar */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-login {
+      background: linear-gradient(180deg, #23171b 0%, #120b0d 100%);
+      color: var(--text-main);
+      border: 1px solid rgba(230, 190, 106, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-login:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(230, 190, 106, 0.25);
+    }
+
+    .btn-daftar {
+      background: linear-gradient(135deg, var(--red-bright) 0%, var(--red-primary) 70%, #8f0b1c 100%);
+      color: #fff;
+      border: 1px solid rgba(230, 190, 106, 0.55);
+      box-shadow: 0 8px 24px rgba(201, 20, 43, 0.45);
+    }
+
+    .btn-daftar:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(255, 42, 69, 0.65);
+    }
+
+    /* 4. Deskripsi singkat */
+    .desc {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(230, 190, 106, 0.18);
+      text-align: center;
+    }
+
+    .desc h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .desc p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* 6. Footer */
+    .footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 768px) {
+      .card {
+        max-width: 500px;
+        padding: 22px;
+      }
+
+      .btn {
+        padding: 15px 20px;
+        font-size: 15px;
+      }
+
+      .desc h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" id="pageBg" aria-hidden="true"></div>
+  <div class="page-overlay" aria-hidden="true"></div>
+
+  <main class="wrapper">
+    <section class="card" aria-label="Landing Page Lingkaran78">
+      <!-- 1. Banner utama -->
+      <div class="banner-box" id="bannerBox">
+        <a id="bannerLink" href="#" rel="noopener noreferrer">
+          <img id="bannerImg" src="banner.jpg" alt="Banner Lingkaran78" />
+        </a>
+        <div class="banner-fallback">
+          <span>Banner belum termuat</span>
+          <small>Pastikan file banner.jpg ada di folder yang sama atau isi direct URL di CONFIG.</small>
+        </div>
+      </div>
+
+      <!-- 2 & 3. Tombol Login & Daftar -->
+      <div class="actions">
+        <a id="btnLogin" class="btn btn-login" href="#" rel="noopener noreferrer">Login</a>
+        <a id="btnDaftar" class="btn btn-daftar" href="#" rel="noopener noreferrer">Daftar</a>
+      </div>
+
+      <!-- 4. Deskripsi singkat -->
+      <div class="desc">
+        <h1 id="brandTitle">Lingkaran78</h1>
+        <p id="brandDesc">
+          Akses cepat portal resmi Lingkaran78 dengan navigasi ringkas untuk masuk atau mendaftar melalui tautan referral aktif.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="footer" id="footerCopy">
+      © <span id="year">2026</span> Lingkaran78. All Rights Reserved.
+    </footer>
+  </main>
+
+  <script>
+    // Konfigurasi mudah diedit
+    const CONFIG = {
+      brandName: "Lingkaran78",
+      description:
+        "Akses cepat portal resmi Lingkaran78 dengan navigasi ringkas untuk masuk atau mendaftar melalui link alternatif.",
+      referralUrl: "https://lingkaran78link.com/gxxd",
+      bannerUrl: "https://i.ibb.co.com/wFbKVY3J/Picsart-26-12-26-08-40-51-789.jpg", // Ganti dengan direct URL gambar (bukan link halaman ibb.co.com)
+      backgroundUrl: "https://i.ibb.co.com/bj3L8j0F/4b12f53f944220a25d50f9fdd4d4c897-2.jpg", // Ganti dengan gambar latar full-screen
+      openInNewTab: true,
+      copyrightYear: 2026
+    };
+
+    const bannerBox = document.getElementById("bannerBox");
+    const bannerImg = document.getElementById("bannerImg");
+    const bannerLink = document.getElementById("bannerLink");
+    const btnLogin = document.getElementById("btnLogin");
+    const btnDaftar = document.getElementById("btnDaftar");
+    const brandTitle = document.getElementById("brandTitle");
+    const brandDesc = document.getElementById("brandDesc");
+    const pageBg = document.getElementById("pageBg");
+    const yearEl = document.getElementById("year");
+
+    document.title = `${CONFIG.brandName} — Landing Page`;
+    brandTitle.textContent = CONFIG.brandName;
+    brandDesc.textContent = CONFIG.description;
+    yearEl.textContent = CONFIG.copyrightYear;
+
+    pageBg.style.setProperty("--bg-image", `url("${CONFIG.backgroundUrl}")`);
+    bannerImg.src = CONFIG.bannerUrl;
+    bannerImg.alt = `Banner ${CONFIG.brandName}`;
+
+    // 5. Hubungkan Login, Daftar, dan Banner ke link referral
+    [bannerLink, btnLogin, btnDaftar].forEach((el) => {
+      el.href = CONFIG.referralUrl;
+      if (CONFIG.openInNewTab) {
+        el.target = "_blank";
+      }
+      el.addEventListener("click", (e) => {
+        const action = el.id || "banner";
+        // Tempat opsional untuk hook analytics sebelum pindah halaman
+        if (window.dataLayer) {
+          window.dataLayer.push({ event: "referral_click", target: action, url: CONFIG.referralUrl });
+        }
+        if (!CONFIG.openInNewTab) {
+          e.preventDefault();
+          window.location.assign(CONFIG.referralUrl);
+        }
+      });
+    });
+
+    bannerImg.addEventListener("error", () => {
+      bannerBox.classList.add("is-broken");
+    });
+  </script>
+</body>
+</html>
